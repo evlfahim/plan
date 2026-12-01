@@ -23,3 +23,4 @@ export function createLevel(name: string, width: number, height: number): Level 
 export * from './maze.ts';
 export * from './gears.ts';
 export * from './tides.ts';
+export * from './player.ts';
