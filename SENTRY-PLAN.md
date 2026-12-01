@@ -32,7 +32,7 @@ Core logic lives in a framework-free `src/core/` module (maze, gears, tides, sim
 - [x] 4. Implement tide cycle: periodic flood/drain tiles with unit tests
 - [x] 5. Implement player movement, collision, and time/par scoring with unit tests
 - [x] 6. Build canvas renderer and keyboard/touch controls
-- [ ] 7. Build level editor: paint walls/gears/tides, preview, play, and export/import JSON
+- [x] 7. Build level editor: paint walls/gears/tides, preview, play, and export/import JSON
 - [ ] 8. Add URL-hash level sharing and a small built-in level library
 - [ ] 9. Wire editor and game into one page with a toggle
 - [ ] 10. Write README with how to run locally and how to turn the core into a plugin
