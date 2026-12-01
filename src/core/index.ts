@@ -19,3 +19,5 @@ export interface Level {
 export function createLevel(name: string, width: number, height: number): Level {
   return { name, width, height, start: { x: 0, y: 0 }, end: { x: width - 1, y: height - 1 } };
 }
+
+export * from './maze.ts';
