@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a101a; color: #e8eef7; font-family: system-ui, sans-serif; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 16px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: 0.04em; }
+.hint { margin: 0; font-size: 0.8rem; color: #8fa3bf; }
+.stage { display: flex; justify-content: center; margin: 12px 0; }
+canvas { border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); touch-action: none; }
+.touch { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); gap: 8px; justify-content: center; }
+.touch button { font-size: 1.3rem; border: 1px solid #2a3a52; background: #16202f; color: #e8eef7; border-radius: 10px; cursor: pointer; }
+.touch button:active { background: #24344c; }
+.touch button[data-dir="N"] { grid-column: 2; grid-row: 1; }
+.touch button[data-dir="W"] { grid-column: 1; grid-row: 2; }
+.touch button[data-dir="S"] { grid-column: 2; grid-row: 2; }
+.touch button[data-dir="E"] { grid-column: 3; grid-row: 2; }
+@media (min-width: 700px) { .touch { display: none; } }
