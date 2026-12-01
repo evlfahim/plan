@@ -29,7 +29,7 @@ Core logic lives in a framework-free `src/core/` module (maze, gears, tides, sim
 - [x] 1. Set up Vite + TypeScript project with a test runner (vitest) and a core/ui split
 - [x] 2. Implement grid maze generation (recursive backtracker) with seeded RNG and a unit test
 - [x] 3. Implement gear gates: rotating barrier that blocks/opens on a period, with unit tests
-- [ ] 4. Implement tide cycle: periodic flood/drain tiles with unit tests
+- [x] 4. Implement tide cycle: periodic flood/drain tiles with unit tests
 - [ ] 5. Implement player movement, collision, and time/par scoring with unit tests
 - [ ] 6. Build canvas renderer and keyboard/touch controls
 - [ ] 7. Build level editor: paint walls/gears/tides, preview, play, and export/import JSON
