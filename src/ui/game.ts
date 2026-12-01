@@ -2,7 +2,7 @@
 import { createPlayer, movePlayer, isAtEnd, bestTime } from '../core/player.ts';
 import { levelToMaze, type LevelData } from '../core/level.ts';
 import { BUILT_IN_LEVELS } from '../core/library.ts';
-import { render } from './renderer.ts';
+import { render, HUD_HEIGHT } from './renderer.ts';
 
 export function defaultLevel(): LevelData {
   return JSON.parse(JSON.stringify(BUILT_IN_LEVELS[0]));
@@ -46,9 +46,9 @@ export function startGame(container: HTMLElement, levelData: LevelData): GameHan
     const cell = Math.max(20, Math.floor(avail / level.width));
     const dpr = window.devicePixelRatio || 1;
     canvas.width = level.width * cell * dpr;
-    canvas.height = level.height * cell * dpr;
+    canvas.height = (level.height * cell + HUD_HEIGHT) * dpr;
     canvas.style.width = `${level.width * cell}px`;
-    canvas.style.height = `${level.height * cell}px`;
+    canvas.style.height = `${level.height * cell + HUD_HEIGHT}px`;
   }
 
   function tick(now: number) {

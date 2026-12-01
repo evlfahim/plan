@@ -7,6 +7,8 @@ import type { TideTile } from '../core/tides.ts';
 import { tideLevel, isTileFlooded } from '../core/tides.ts';
 import type { Player } from '../core/player.ts';
 
+export const HUD_HEIGHT = 34;
+
 export interface RenderState {
   maze: Maze;
   gates: GearGate[];
@@ -27,11 +29,15 @@ export function render(ctx: CanvasRenderingContext2D, state: RenderState, cellSi
   const h = maze.height * cellSize;
   ctx.save();
   ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, w, h);
+  ctx.clearRect(0, 0, w, h + HUD_HEIGHT);
 
   // background
   ctx.fillStyle = '#0d1420';
-  ctx.fillRect(0, 0, w, h);
+  ctx.fillRect(0, 0, w, h + HUD_HEIGHT);
+
+  // maze area (offset below the reserved HUD strip)
+  ctx.save();
+  ctx.translate(0, HUD_HEIGHT);
 
   // tides
   for (const tile of state.tides) {
@@ -110,25 +116,30 @@ export function render(ctx: CanvasRenderingContext2D, state: RenderState, cellSi
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // HUD
-  ctx.fillStyle = 'rgba(10, 16, 26, 0.85)';
-  ctx.fillRect(0, 0, w, 34);
+  ctx.restore(); // end maze offset
+
+  // HUD (reserved strip at top)
+  ctx.fillStyle = 'rgba(10, 16, 26, 0.95)';
+  ctx.fillRect(0, 0, w, HUD_HEIGHT);
+  ctx.strokeStyle = '#24344c';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, HUD_HEIGHT - 0.5); ctx.lineTo(w, HUD_HEIGHT - 0.5); ctx.stroke();
   ctx.fillStyle = '#e8eef7';
   ctx.font = 'bold 14px system-ui, sans-serif';
   ctx.textBaseline = 'middle';
   const t = state.elapsed.toFixed(1);
   const best = state.best === null ? '--' : state.best.toFixed(1);
-  ctx.fillText(`Time ${t}s / par ${state.par.toFixed(0)}s   Moves ${state.player.moves}   Best ${best}s`, 10, 17);
+  ctx.fillText(`Time ${t}s / par ${state.par.toFixed(0)}s   Moves ${state.player.moves}   Best ${best}s`, 10, HUD_HEIGHT / 2);
   if (state.won) {
     ctx.fillStyle = 'rgba(13, 20, 32, 0.75)';
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillRect(0, HUD_HEIGHT, w, h);
     ctx.fillStyle = '#3ddc84';
     ctx.font = 'bold 28px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Level Complete!', w / 2, h / 2 - 10);
+    ctx.fillText('Level Complete!', w / 2, HUD_HEIGHT + h / 2 - 10);
     ctx.font = '16px system-ui, sans-serif';
     ctx.fillStyle = '#e8eef7';
-    ctx.fillText(`${t}s in ${state.player.moves} moves — press R to restart`, w / 2, h / 2 + 22);
+    ctx.fillText(`${t}s in ${state.player.moves} moves — press R to restart`, w / 2, HUD_HEIGHT + h / 2 + 22);
     ctx.textAlign = 'left';
   }
   ctx.restore();
