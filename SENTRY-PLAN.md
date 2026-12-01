@@ -35,4 +35,4 @@ Core logic lives in a framework-free `src/core/` module (maze, gears, tides, sim
 - [x] 7. Build level editor: paint walls/gears/tides, preview, play, and export/import JSON
 - [x] 8. Add URL-hash level sharing and a small built-in level library
 - [x] 9. Wire editor and game into one page with a toggle
-- [ ] 10. Write README with how to run locally and how to turn the core into a plugin
+- [x] 10. Write README with how to run locally and how to turn the core into a plugin
