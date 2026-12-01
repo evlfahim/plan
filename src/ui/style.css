@@ -14,3 +14,16 @@ canvas { border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); touch-acti
 .touch button[data-dir="S"] { grid-column: 2; grid-row: 2; }
 .touch button[data-dir="E"] { grid-column: 3; grid-row: 2; }
 @media (min-width: 700px) { .touch { display: none; } }
+.mode-toggle { display: flex; gap: 6px; }
+.mode-toggle button { border: 1px solid #2a3a52; background: #16202f; color: #e8eef7; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+.mode-toggle button.active { background: #2f9e5f; border-color: #2f9e5f; color: #08130c; font-weight: 700; }
+.editor-toolbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+.editor-toolbar button { border: 1px solid #2a3a52; background: #16202f; color: #e8eef7; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+.editor-toolbar button.active { background: #2f9e5f; border-color: #2f9e5f; color: #08130c; font-weight: 700; }
+.editor-stage { display: flex; justify-content: center; margin: 8px 0; }
+.editor-stage canvas { border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); touch-action: none; cursor: crosshair; }
+.editor-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.editor-actions button { border: 1px solid #2a3a52; background: #16202f; color: #e8eef7; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+.editor-actions button:hover { background: #24344c; }
+.json-box { width: 100%; min-height: 120px; background: #0a101a; color: #cfe3ff; border: 1px solid #2a3a52; border-radius: 8px; padding: 8px; font-family: ui-monospace, monospace; font-size: 0.75rem; resize: vertical; }
+.editor-status { text-align: center; min-height: 1.2em; color: #8fa3bf; font-size: 0.8rem; margin-top: 6px; }
