@@ -1,8 +1,32 @@
 # GearMaze
 
-Browser timing maze: gear-driven gates and tide-cycle water phases force movement on rhythm, not just memory.
+A browser timing maze where gear-driven gates and tide-cycle water phases force you to move on rhythm, not just memory.
 
-## Run locally
+![GearMaze game mode](docs/screenshots/game.png)
+
+## Why GearMaze
+
+Most mazes are static puzzles: memorize the walls, walk the path. GearMaze adds a clock. Gates rotate open and shut on a fixed cycle; water tiles flood and drain on a periodic tide. The same path can be passable one second and blocked the next, so you have to read the rhythm of the level, not just the layout.
+
+| | GearMaze | maze-agent/Maze | daleobrien/maze | enlite-ai/maze | zuramai/mazer |
+|---|---|---|---|---|---|
+| Playable game | ✅ | ❌ (agent framework) | ❌ (static SVG/PDF/text) | ❌ (RL framework) | ❌ (dashboard template) |
+| Time pressure | ✅ par timer, move counter, best-time | — | — | — | — |
+| Dynamic obstacles | ✅ gears + tides | — | — | — | — |
+| Level editor | ✅ in-browser | — | — | — | — |
+| Shareable levels | ✅ URL hash | — | — | — | — |
+
+## Features
+
+- Grid maze (seeded recursive backtracker) with gear-driven rotating gates that open/close on a fixed period
+- Tide-cycle water tiles that flood and drain on a periodic timer, blocking or slowing movement
+- Time pressure: per-level par timer, move counter, best-time tracking
+- Level editor: paint walls, gears, tides, start/end; preview and play in-browser
+- Levels saved as JSON, shareable via URL hash, with a small built-in library
+- Keyboard + touch controls, responsive canvas rendering, no build step required to play
+- Framework-free core (`src/core/`) with a thin canvas UI shell
+
+## Install and run
 
 ```sh
 npm install
@@ -69,3 +93,4 @@ The editor and level format are also data: `LevelData` is plain JSON, so a host 
 - `src/core/` — framework-free logic (maze, gears, tides, player, level, library)
 - `src/ui/` — canvas renderer and app shell (game + editor)
 - `test/` — vitest unit tests
+- `docs/screenshots/` — screenshots referenced above
