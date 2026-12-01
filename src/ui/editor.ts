@@ -200,6 +200,8 @@ export function startEditor(container: HTMLElement, initial: LevelData, onPlay: 
   container.querySelector('#btn-import')!.addEventListener('click', () => {
     try {
       level = parseLevel(jsonBox.value);
+      previewTime = 0;
+      lastTs = 0;
       resize();
       setStatus('Imported level.');
     } catch (err) {
@@ -208,6 +210,8 @@ export function startEditor(container: HTMLElement, initial: LevelData, onPlay: 
   });
   container.querySelector('#btn-reset')!.addEventListener('click', () => {
     level = JSON.parse(JSON.stringify(initial));
+    previewTime = 0;
+    lastTs = 0;
     resize();
     setStatus('Reset to initial level.');
   });

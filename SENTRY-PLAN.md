@@ -38,5 +38,5 @@ Core logic lives in a framework-free `src/core/` module (maze, gears, tides, sim
 - [x] 10. Write README with how to run locally and how to turn the core into a plugin
 - [x] 11. Fix renderer.ts so the HUD bar is drawn in a reserved strip and the maze is offset below it (or sized to the remaining area)
 - [x] 12. Make canvas sizing account for both level width and height (and stage) so non-square levels fit
-- [ ] 13. Reset editor previewTime on Reset/Import
+- [x] 13. Reset editor previewTime on Reset/Import
 - [ ] 14. Remove the dead duplicate Level/createLevel in core/index.ts and add an automated solvability/reachability test for built-in levels
