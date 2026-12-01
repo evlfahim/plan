@@ -1,0 +1,20 @@
+{
+  "name": "gearmaze",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser timing maze: gear-driven gates and tide-cycle water phases force movement on rhythm.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^3.0.0"
+  }
+}
