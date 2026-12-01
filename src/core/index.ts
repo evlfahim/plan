@@ -25,3 +25,4 @@ export * from './gears.ts';
 export * from './tides.ts';
 export * from './player.ts';
 export * from './level.ts';
+export * from './library.ts';

@@ -27,3 +27,8 @@ canvas { border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); touch-acti
 .editor-actions button:hover { background: #24344c; }
 .json-box { width: 100%; min-height: 120px; background: #0a101a; color: #cfe3ff; border: 1px solid #2a3a52; border-radius: 8px; padding: 8px; font-family: ui-monospace, monospace; font-size: 0.75rem; resize: vertical; }
 .editor-status { text-align: center; min-height: 1.2em; color: #8fa3bf; font-size: 0.8rem; margin-top: 6px; }
+.level-bar { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.level-bar label { font-size: 0.8rem; color: #8fa3bf; }
+.level-bar select { background: #16202f; color: #e8eef7; border: 1px solid #2a3a52; border-radius: 8px; padding: 6px 8px; font-size: 0.85rem; }
+.level-bar button { border: 1px solid #2a3a52; background: #16202f; color: #e8eef7; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+.level-bar button:hover { background: #24344c; }

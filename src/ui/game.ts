@@ -1,28 +1,11 @@
 // Game mode: thin canvas shell over the framework-free core.
-import { createGearGate } from '../core/gears.ts';
-import { createTideTile } from '../core/tides.ts';
 import { createPlayer, movePlayer, isAtEnd, bestTime } from '../core/player.ts';
 import { levelToMaze, type LevelData } from '../core/level.ts';
+import { BUILT_IN_LEVELS } from '../core/library.ts';
 import { render } from './renderer.ts';
 
 export function defaultLevel(): LevelData {
-  return {
-    name: 'Demo',
-    width: 12,
-    height: 12,
-    seed: 7,
-    start: { x: 0, y: 0 },
-    end: { x: 11, y: 11 },
-    gates: [
-      createGearGate(5, 5, 4, { phase: 0, openFraction: 0.5 }),
-      createGearGate(8, 8, 3, { phase: 1, openFraction: 0.5 }),
-    ],
-    tides: [
-      createTideTile(3, 8, 5, { floodFraction: 0.5 }),
-      createTideTile(9, 3, 4, { phase: 2, floodFraction: 0.5 }),
-    ],
-    par: 45,
-  };
+  return JSON.parse(JSON.stringify(BUILT_IN_LEVELS[0]));
 }
 
 export interface GameHandle { destroy(): void; }
