@@ -26,7 +26,7 @@ Plain TypeScript + Vite + Canvas, zero paid services, runs locally with npm; cor
 Core logic lives in a framework-free `src/core/` module (maze, gears, tides, simulation) with no DOM/canvas imports; the UI is a thin canvas shell. To wrap as a plugin, expose the core as an npm package (or a small ESM/CJS bundle) and let the host app render it via a canvas or its own renderer; the editor and level format are also exported as data.
 
 ## Steps
-- [ ] 1. Set up Vite + TypeScript project with a test runner (vitest) and a core/ui split
+- [x] 1. Set up Vite + TypeScript project with a test runner (vitest) and a core/ui split
 - [ ] 2. Implement grid maze generation (recursive backtracker) with seeded RNG and a unit test
 - [ ] 3. Implement gear gates: rotating barrier that blocks/opens on a period, with unit tests
 - [ ] 4. Implement tide cycle: periodic flood/drain tiles with unit tests
