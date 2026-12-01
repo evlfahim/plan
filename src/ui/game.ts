@@ -42,8 +42,9 @@ export function startGame(container: HTMLElement, levelData: LevelData): GameHan
 
   function resize() {
     const stage = canvas.parentElement!;
-    const avail = Math.min(stage.clientWidth, 640);
-    const cell = Math.max(20, Math.floor(avail / level.width));
+    const availW = Math.min(stage.clientWidth, 640);
+    const availH = Math.max(120, window.innerHeight - 220) - HUD_HEIGHT;
+    const cell = Math.max(20, Math.floor(Math.min(availW / level.width, availH / level.height)));
     const dpr = window.devicePixelRatio || 1;
     canvas.width = level.width * cell * dpr;
     canvas.height = (level.height * cell + HUD_HEIGHT) * dpr;

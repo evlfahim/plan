@@ -44,8 +44,9 @@ export function startEditor(container: HTMLElement, initial: LevelData, onPlay: 
 
   function resize() {
     const stage = canvas.parentElement!;
-    const avail = Math.min(stage.clientWidth, 640);
-    const cell = Math.max(24, Math.floor(avail / level.width));
+    const availW = Math.min(stage.clientWidth, 640);
+    const availH = Math.max(120, window.innerHeight - 260);
+    const cell = Math.max(24, Math.floor(Math.min(availW / level.width, availH / level.height)));
     const dpr = window.devicePixelRatio || 1;
     canvas.width = level.width * cell * dpr;
     canvas.height = level.height * cell * dpr;
