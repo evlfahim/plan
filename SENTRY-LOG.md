@@ -12,3 +12,4 @@
 - 2026-12-01 05:45 Reviewer: 7/10. A genuinely playable, well-tested timing maze with a clean core/UI split and real differentiation from the named alternatives, but it ships with a visible HUD-over-maze rendering bug and a few minor polish issues.
 - 2026-12-01 05:46 Step 11 done: Fixed renderer.ts: HUD is now drawn in a reserved 34px top strip (exported HUD_HEIGHT), maze is translated below it, canvas height in game.ts includes the HUD strip, won-overlay covers only the maze area. tsc clean, 42/42 tests pass, vite build succeeds.
 - 2026-12-01 05:47 Step 12 done: Canvas sizing now accounts for both level width and height and available stage/viewport height in game.ts and editor.ts (cell = min(availW/width, availH/height), clamped to min cell size). tsc clean, 42/42 tests pass.
+- 2026-12-01 05:48 Step 13 done: Reset previewTime (and lastTs) to 0 on editor Reset and Import in src/ui/editor.ts. tsc clean, 42/42 tests pass.
